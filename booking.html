@@ -158,7 +158,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Header -->
 <header class="page-header">
   <a href="index.html" class="back-link">← Back</a>
-  <h1>Choose your Date and Time<br>with <em>Dr. Sahila</em></h1>
+  <div class="eyebrow">Zero-risk discovery call</div>
+  <h1>Surprise — your $39 is<br><em>fully refunded</em> when you show up</h1>
+  <p style="font-size:14px;color:rgba(26,46,42,0.55);margin-top:10px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.6;">Pick a time below. Show up to your call. Your $39 comes straight back to you — no hoops, no conditions.</p>
 </header>
 
 <!-- Calendar embed -->
@@ -182,7 +184,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="trust-item"><span class="trust-icon">🔒</span> Secure booking</div>
       <div class="trust-item"><span class="trust-icon">📋</span> No commitment required</div>
       <div class="trust-item"><span class="trust-icon">👩‍⚕️</span> Direct time with Dr. Sahila</div>
-      <div class="trust-item"><span class="trust-icon">💳</span> $39 — billed at booking</div>
+      <div class="trust-item"><span class="trust-icon">💳</span> $39 refunded when you show up</div>
     </div>
   </div>
 </section>
@@ -193,5 +195,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+// Auto-resize GHL booking iframe as widget navigates through steps
+(function() {
+  var iframe = document.getElementById('HP5Qm5Ou3V32EfJYtejp_1782828477476');
+  window.addEventListener('message', function(e) {
+    if (!e.data || !iframe) return;
+    var h = null;
+    if (e.data.type === 'resize' && e.data.height) h = e.data.height;
+    else if (e.data.type === 'appointments.booking' && e.data.height) h = e.data.height;
+    else if (typeof e.data === 'number' && e.data > 300) h = e.data;
+    if (h) iframe.style.minHeight = Math.max(h + 40, 750) + 'px';
+  });
+})();
+</script>
 </body>
 </html>
